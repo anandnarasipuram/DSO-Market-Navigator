@@ -9,43 +9,42 @@
 <style>
 /* VOICE: sachlich, wie ein Vertriebs-Lagebild – ruhig, präzise, zum Entscheiden.
    IDEA: eine Netzkarte / ein Messtischblatt: Netzbetreiber als Punkte im Gelände von Bedarf und Zugang.
-   PICTURE: große Quadranten-Karte (Netzdruck × Zugang), Kreisgröße = Ortsnetzstationen, Top-Ziele magenta.
-   COLOUR and TYPE: Land #fbfbf2, See #bfe3ee, Höhenlinien-Braun #a8551b, Tinte #13242e, Route Magenta #d6127e; Overpass 800/400.
+   PICTURE: große Quadranten-Karte (Netzdruck × Zugang), Kreisgröße = Ortsnetzstationen, Top-Ziele gelb.
+   COLOUR and TYPE: Weiß #ffffff, Netz-Blau #0a4fa6, Energie-Gelb #ffc20e, Tinte #0e1f3f, Netzampel Grün #17804a / Gelb / Rot #b42318; Overpass 800/400.
    LAYOUT: Karte breit, Legende als Randpanel; darunter Rangliste, dann Detail mit Business Case. */
-:root{color-scheme:light dark;
---bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e4eee9);--soft:light-dark(#4a5a62,#9fb3b8);
---sea:light-dark(#bfe3ee,#12323e);--line:light-dark(#d9d6c4,#24414c);--brown:light-dark(#a8551b,#d98a4e);
---mag:light-dark(#d6127e,#ff4fa8);--card:light-dark(#ffffff,#112631);--chip:light-dark(#eef3ea,#17303b)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;
+--bg:#ffffff;--ink:#0e1f3f;--soft:#4a5a75;--sea:#f6f8fc;--line:#dbe3ef;
+--blue:#0a4fa6;--yel:#ffc20e;--grn:#17804a;--red:#b42318;--card:#ffffff;--chip:#eef3fa}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;border-top:6px solid var(--blue);background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 h1{font-weight:800;font-size:clamp(32px,4.4vw,50px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
 h2{font-weight:800;font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
 h3{font-weight:800;font-size:18px;margin:0 0 6px}
 p{margin:0 0 10px;max-width:68ch}.soft{color:var(--soft)}.small{font-size:13px}
-a{color:var(--brown)}
+a{color:var(--blue)}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:22px}
-.fact{border-top:2px solid var(--ink);padding-top:8px}
+.fact{border-top:3px solid var(--yel);padding-top:8px}
 .fact b{display:block;font-weight:800;font-size:clamp(26px,3vw,34px);line-height:1.1}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-.fig{position:relative;height:clamp(340px,40vw,500px);background:var(--sea);border-radius:6px;overflow:hidden}
+.fig{position:relative;height:clamp(340px,40vw,500px);background:var(--sea);border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
 .legend{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 20px}.lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}.lhead p{margin:0}#weights{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px}.wcol .wg:first-child{margin-top:12px}
 .w{margin:10px 0}.w label{display:flex;justify-content:space-between;font-size:14px;font-weight:600}
-input[type=range]{width:100%;height:32px;accent-color:var(--brown)}
-.btn{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible,textarea:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+input[type=range]{width:100%;height:32px;accent-color:var(--blue)}
+.btn{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th{text-align:left;font-weight:600;font-size:13px;color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 6px}
 td{border-bottom:1px solid var(--line);padding:9px 6px;vertical-align:middle}
 td.n,th.n{text-align:right;white-space:nowrap}
-tbody tr{cursor:pointer}tbody tr:hover{background:var(--chip)}tbody tr.sel{background:var(--chip);box-shadow:inset 4px 0 0 var(--mag)}
-.bar{height:8px;background:var(--line);border-radius:4px;min-width:60px}.bar i{display:block;height:100%;border-radius:4px;background:var(--brown)}
+tbody tr{cursor:pointer}tbody tr:hover{background:var(--chip)}tbody tr.sel{background:var(--chip);box-shadow:inset 4px 0 0 var(--yel)}
+.bar{height:8px;background:var(--line);border-radius:4px;min-width:60px}.bar i{display:block;height:100%;border-radius:4px;background:var(--blue)}
 .rk{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:13px}
-.rk.top{background:var(--mag);color:#fff}
+.rk.top{background:var(--yel);color:var(--ink)}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--chip);white-space:nowrap}
 .detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:18px}
@@ -54,12 +53,12 @@ tbody tr{cursor:pointer}tbody tr:hover{background:var(--chip)}tbody tr.sel{backg
 .inputs input{width:100%;font:16px Overpass,sans-serif;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
 .big{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .big div{border-top:2px solid var(--ink);padding-top:6px}.big b{display:block;font-size:clamp(22px,2.6vw,30px);font-weight:800;white-space:nowrap}
-.big .hl b{color:var(--mag)}
+.big .hl b{color:var(--grn)}
 .yr{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;font-size:13px;margin:4px 0}
 .yr .bars{display:grid;gap:3px}.yr .bars i{display:block;height:9px;border-radius:3px}
 .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
 .tier{border:1px solid var(--line);border-radius:6px;padding:12px;font-size:14px}.tier b{display:block;font-size:clamp(15px,1.4vw,18px);font-weight:800;white-space:nowrap}
-.tier.rec{border:2px solid var(--mag)}
+.tier.rec{border:2px solid var(--blue);background:var(--chip)}
 .brief{white-space:pre-wrap;font-size:15px;background:var(--chip);border-radius:6px;padding:14px;min-height:80px}
 .brief h4{margin:10px 0 2px;font-size:15px}
 textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
@@ -67,7 +66,7 @@ textarea{width:100%;min-height:120px;font:14px/1.4 ui-monospace,monospace;paddin
 details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{border-top:1px solid var(--line)}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.topbar p{margin:0}
-.lang{display:inline-flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}.lang button{font:700 14px Overpass,sans-serif;min-width:48px;min-height:40px;border:0;background:transparent;color:var(--ink);cursor:pointer}.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}.lang button:focus-visible{outline:3px solid var(--mag);outline-offset:-3px}
+.lang{display:inline-flex;border:1px solid var(--blue);border-radius:6px;overflow:hidden}.lang button{font:700 14px Overpass,sans-serif;min-width:48px;min-height:40px;border:0;background:transparent;color:var(--blue);cursor:pointer}.lang button[aria-pressed=true]{background:var(--blue);color:#fff}.lang button:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .wd{font-size:13px;line-height:1.4;color:var(--soft);margin:0 0 4px}.wg{font-weight:800;font-size:14px;margin:16px 0 2px;padding-top:10px;border-top:1px solid var(--line)}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
 @media(max-width:900px){.detail{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.fig{height:400px}}
@@ -97,8 +96,8 @@ pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px}
       <div class="lhead"><div><h3 data-i18n="wT">Gewichtung</h3>
       <p class="small soft" data-i18n="wHint">Wie wichtig ist jedes Kriterium? 0 = egal, 50 = sehr wichtig. Verschieben ändert Score, Karte und Rangliste sofort.</p></div><button class="btn ghost" id="reset" type="button" data-i18n="reset">Gewichte zurücksetzen</button></div>
       <div id="weights"></div>
-      <p class="small" id="wZero" role="status" style="color:var(--mag);margin:4px 0 0"></p>
-      <p class="small soft" style="margin:10px 0 0" data-i18n="wLeg">Kreisgröße = Anzahl Ortsnetzstationen. Magenta = Top 3.</p>
+      <p class="small" id="wZero" role="status" style="color:var(--red);margin:4px 0 0"></p>
+      <p class="small soft" style="margin:10px 0 0" data-i18n="wLeg">Kreisgröße = Anzahl Ortsnetzstationen. Gelb = Top 3. Feldfarben: Grün = jetzt angehen, Gelb = Pilot, Blau = pflegen, Grau = später.</p>
     </aside>
   </div>
 </div></section>
@@ -179,7 +178,7 @@ f1:'<b>871</b>distribution system operators in Germany – 237 in Bavaria and 12
 f2:'<b>~570,000</b>local substations (estimate) – the rollout is a task for more than a decade (<a href="https://www.innobu.com/de/artikel/digitale-ortsnetzstationen-niederspannung-monitoring-2026.html">innobu</a>)',
 f3:'<b>up to 500</b>digital substations per month at E.ON alone – group grids digitalise in-house (<a href="https://www.pv-magazine.de/unternehmensmeldungen/10-000ste-digitale-ortsnetzstation-in-deutschland-in-betrieb/">pv magazine</a>)',
 f4:'<b>10 → 48</b>"Land &amp; expand" pattern: pilot at 10 stations, then all 48 stations (Norderney) (<a href="https://stadt-und-werk.de/meldung_43765_SMIGHT+Grid2+optimiert+die+Netze.pdf">stadt+werk</a>)',
-wT:'Weighting',wHint:'How important is each criterion? 0 = ignore, 50 = very important. Moving a slider updates score, map and ranking instantly.',wLeg:'Circle size = number of substations. Magenta = top 3.',reset:'Reset weights',
+wT:'Weighting',wHint:'How important is each criterion? 0 = ignore, 50 = very important. Moving a slider updates score, map and ranking instantly.',wLeg:'Circle size = number of substations. Yellow = top 3. Field colours: green = go now, yellow = pilot, blue = nurture, grey = later.',reset:'Reset weights',
 rankT:'Ranking: where the leverage is greatest',rankHint:'16 fictional, typical grid-operator profiles with illustrative values – replace them with real data (market master data register, CRM) below.',
 thP:'Profile',thL:'State',thO:'Subst.',thE:'Entry offer',
 bcT:'Business case for the grid operator',bcHint:'All prices and effects are assumptions to play with – not SMIGHT prices.',tiersT:'Price tiers',
@@ -253,10 +252,11 @@ function drawMap(){
   const x=v=>m.l+v*iw,y=v=>m.t+(1-v)*ih,maxO=Math.max(...data.map(d=>d.ons));
   const r=o=>8+Math.sqrt(o/maxO)*(narrow?18:28);
   let c='';
-  for(let i=1;i<5;i++){const k=i*.13;c+=`<ellipse cx="${x(.8)}" cy="${y(.82)}" rx="${iw*k}" ry="${ih*k*1.1}" fill="none" stroke="var(--brown)" stroke-opacity=".16"/>`}
+  const hw=iw/2,hh=ih/2;
+  c+=`<rect x="${m.l+hw}" y="${m.t}" width="${hw}" height="${hh}" fill="#17804a" fill-opacity=".13"/><rect x="${m.l}" y="${m.t}" width="${hw}" height="${hh}" fill="#ffc20e" fill-opacity=".22"/><rect x="${m.l+hw}" y="${m.t+hh}" width="${hw}" height="${hh}" fill="#0a4fa6" fill-opacity=".09"/><rect x="${m.l}" y="${m.t+hh}" width="${hw}" height="${hh}" fill="#0e1f3f" fill-opacity=".05"/>`;
   c+=`<line x1="${x(.5)}" x2="${x(.5)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/><line x1="${m.l}" x2="${m.l+iw}" y1="${y(.5)}" y2="${y(.5)}" stroke="var(--ink)" stroke-opacity=".35" stroke-dasharray="4 4"/>`;
   const q=[[.98,.98,'end',t('Jetzt angehen','Go now')],[.02,.98,'start',t('Pilot-Kandidaten','Pilot candidates')],[.98,.03,'end',t('Beziehung pflegen','Nurture')],[.02,.03,'start',t('Später','Later')]];
-  q.forEach(([a,b,an,tx])=>c+=`<text x="${x(a)}" y="${y(b)+(b>.5?14:-6)}" text-anchor="${an}" font-size="13" font-weight="600" fill="var(--ink)" fill-opacity=".7">${tx}</text>`);
+  q.forEach(([a,b,an,tx])=>c+=`<text x="${x(a)}" y="${y(b)+(b>.5?14:-6)}" text-anchor="${an}" font-size="13" font-weight="700" fill="var(--ink)" fill-opacity=".8">${tx}</text>`);
   c+=`<text x="${m.l+iw/2}" y="${H-12}" text-anchor="middle" font-size="13" fill="var(--ink)">${t('Zugang','Access')} →</text><text transform="translate(16 ${m.t+ih/2}) rotate(-90)" text-anchor="middle" font-size="13" fill="var(--ink)">${t('Netzdruck','Grid pressure')} →</text>`;
   const P=data.map(d=>({x:x(.05+d.access*.9),y:y(.06+d.need*.88),r:r(d.ons)}));
   for(let it=0;it<80;it++){let moved=false;
@@ -265,7 +265,7 @@ function drawMap(){
     P.forEach(p=>{p.x=Math.min(m.l+iw-p.r,Math.max(m.l+p.r,p.x));p.y=Math.min(m.t+ih-p.r,Math.max(m.t+p.r,p.y))});
     if(!moved)break}
   [...data].sort((a,b)=>b.ons-a.ons).forEach(d=>{const i=data.indexOf(d),cx=P[i].x,cy=P[i].y,top=i<3,isSel=i===sel;
-    c+=`<g data-i="${i}" style="cursor:pointer"><circle class="dot" cx="${cx}" cy="${cy}" r="${r(d.ons)}" fill="${top?'var(--mag)':'var(--bg)'}" fill-opacity="${top?.9:.92}" stroke="${isSel?'var(--mag)':'var(--ink)'}" stroke-width="${isSel?3:1.2}"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="${top?'#fff':'var(--ink)'}">${i+1}</text><title>${esc(nm(d))} · Score ${d.score}</title></g>`});
+    c+=`<g data-i="${i}" style="cursor:pointer"><circle class="dot" cx="${cx}" cy="${cy}" r="${r(d.ons)}" fill="${top?'var(--yel)':'var(--bg)'}" fill-opacity="${top?.95:.95}" stroke="${isSel?'var(--blue)':'var(--ink)'}" stroke-width="${isSel?3:1.2}"/><text x="${cx}" y="${cy+4.5}" text-anchor="middle" font-size="13" font-weight="800" fill="var(--ink)">${i+1}</text><title>${esc(nm(d))} · Score ${d.score}</title></g>`});
   s.innerHTML=c;
   s.querySelectorAll('g[data-i]').forEach(g=>g.addEventListener('click',()=>pick(+g.dataset.i)));
 }
@@ -296,7 +296,7 @@ function bc(){
   const d=data[sel];if(!d)return;const r=calc(d);
   $('bcOut').innerHTML=`<div><span class="small soft">${t('Stationen','Stations')}</span><b>${num(r.st)}</b></div><div><span class="small soft">${t('Invest Jahr 1','Investment year 1')}</span><b>${eur(r.once+r.run)}</b></div><div class="hl"><span class="small soft">${t('Amortisation','Payback')}</span><b>${pbTxt(r)}</b></div>`;
   const mx=Math.max(...r.yrs.map(y=>Math.max(y.cost,y.ben)))||1;
-  $('years').innerHTML=`<p class="small soft" style="margin:6px 0">${t('Kumuliert','Cumulative')}: <span style="color:var(--brown)">■</span> ${t('Kosten','Cost')} · <span style="color:var(--mag)">■</span> ${t('Nutzen','Benefit')} · ${t('Saldo nach 5 Jahren','Net after 5 years')} <b style="color:var(--ink)">${eur(r.roi)}</b></p>`+r.yrs.map(y=>`<div class="yr"><span>${t('Jahr','Year')} ${y.t}</span><div class="bars"><i style="width:${y.cost/mx*100}%;background:var(--brown)"></i><i style="width:${y.ben/mx*100}%;background:var(--mag)"></i></div></div>`).join('');
+  $('years').innerHTML=`<p class="small soft" style="margin:6px 0">${t('Kumuliert','Cumulative')}: <span style="color:var(--blue)">■</span> ${t('Kosten','Cost')} · <span style="color:var(--grn)">■</span> ${t('Nutzen','Benefit')} · ${t('Saldo nach 5 Jahren','Net after 5 years')} <b style="color:var(--ink)">${eur(r.roi)}</b></p>`+r.yrs.map(y=>`<div class="yr"><span>${t('Jahr','Year')} ${y.t}</span><div class="bars"><i style="width:${y.cost/mx*100}%;background:var(--blue)"></i><i style="width:${y.ben/mx*100}%;background:var(--grn)"></i></div></div>`).join('');
   const pilot=10*(BC.hw+BC.inst)*.9+10*BC.saas*.25;
   const rec=d.ons<200?2:d.ons<=1000?0:1;
   const st=t('Station','station');
